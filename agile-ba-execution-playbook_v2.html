@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agile Business Analysis Execution Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080c14;--tx:#e8eef9;--tx2:#c3cde0;--mu:#8b97b0;--line:#ffffff1f;--panel:#10172499;--face:#0e1522;--onk:#080c14;--gridc:#ffffff08;
+--c1:#ffb454;--c2:#ff6f7d;--c3:#3fd0ff;--c4:#a5f05a;--c5:#b48cff;--c6:#5eead4;--grain:.045;
+--glow:radial-gradient(60rem 40rem at 90% -10%,#3fd0ff24,transparent 60%),radial-gradient(50rem 40rem at -10% 25%,#a5f05a14,transparent 60%),radial-gradient(45rem 35rem at 60% 110%,#b48cff22,transparent 60%);
+--fd:'Syne',Georgia,sans-serif;--fh:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans',system-ui,sans-serif}
+[data-theme=light]{--bg:#f4f6fb;--tx:#131a2b;--tx2:#2e3850;--mu:#5a6580;--line:#131a2b26;--panel:#ffffffb8;--face:#fff;--onk:#fff;--gridc:#131a2b0a;
+--c1:#b45a00;--c2:#c8223a;--c3:#0576a6;--c4:#3d7500;--c5:#6a38d4;--c6:#0b7f6f;--grain:.03;
+--glow:radial-gradient(60rem 40rem at 90% -10%,#3fd0ff33,transparent 60%),radial-gradient(50rem 40rem at -10% 25%,#a5f05a2a,transparent 60%),radial-gradient(45rem 35rem at 60% 110%,#b48cff30,transparent 60%)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 var(--fb);min-height:100vh;transition:background-color .4s,color .4s;
+background-image:linear-gradient(var(--gridc) 1px,transparent 1px),linear-gradient(90deg,var(--gridc) 1px,transparent 1px),var(--glow);background-size:44px 44px,44px 44px,auto;background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:var(--grain);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{max-width:1120px;margin:auto;padding:0 20px 80px;position:relative}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.in{animation:up .7s both cubic-bezier(.2,.7,.2,1);animation-delay:calc(var(--i,0)*70ms)}
+#theme{position:fixed;top:16px;right:16px;z-index:20;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--tx);backdrop-filter:blur(10px);padding:8px 14px;border-radius:99px;font:600 .85rem var(--fb);cursor:pointer}
+#theme:hover{border-color:var(--c3)}
+#top{position:fixed;right:16px;bottom:18px;z-index:20;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--tx);backdrop-filter:blur(10px);cursor:pointer;font:700 1.05rem var(--fb);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s}
+#top.show{opacity:1;pointer-events:auto}#top:hover{border-color:var(--c3);color:var(--c3)}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;flex-wrap:wrap;padding:12px 0;margin-top:-4px;font-size:.8rem}
+nav a{color:var(--mu);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:3px 12px;background:var(--panel);backdrop-filter:blur(8px)}
+nav a:hover{color:var(--tx);border-color:var(--c3)}
+header{padding:9vh 0 4vh}
+.tag{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--c3)}
+h1{font:800 clamp(2.4rem,7.4vw,5.4rem)/.98 var(--fd);letter-spacing:-.025em;margin:.4em 0}
+h1 span{background:linear-gradient(90deg,var(--c3),var(--c4) 50%,var(--c1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:680px;color:var(--mu);font-size:1.1rem}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px 18px;background:var(--panel);backdrop-filter:blur(8px)}
+.stat b{font:800 1.8rem var(--fd);display:block;line-height:1}
+.stat small{color:var(--mu)}
+h2{font:700 clamp(1.7rem,4vw,2.5rem)/1.12 var(--fh);letter-spacing:-.015em;margin:76px 0 6px;scroll-margin-top:60px}
+h2 i{font-style:normal;color:var(--c3);font-size:.5em;letter-spacing:.2em;display:block;margin-bottom:4px;font-family:var(--fb);font-weight:600}
+h3.k{font:700 1.2rem var(--fh);margin:30px 0 12px}
+.sub{color:var(--mu);margin-bottom:24px;max-width:780px}
+.g1{--k:var(--c1)}.g2{--k:var(--c2)}.g3{--k:var(--c3)}.g4{--k:var(--c4)}.g5{--k:var(--c5)}.g6{--k:var(--c6)}
+.pl{position:absolute;top:14px;right:14px;width:24px;height:24px;border-radius:50%;border:1px solid var(--k);color:var(--k);display:grid;place-items:center;font-size:1rem;line-height:1;transition:.3s;z-index:1}
+.tg{cursor:pointer;position:relative}.tg:focus-visible{outline:2px solid var(--k);outline-offset:3px}
+.tg.open>.pl{transform:rotate(45deg)}
+.more{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--k) 55%,transparent);font-size:.9rem;color:var(--tx2)}
+.more strong{display:block;color:var(--k);font:700 .7rem var(--fb);letter-spacing:.16em;text-transform:uppercase;margin:8px 0 2px}
+.more strong:first-child{margin-top:0}
+.tg.open>.more{display:block;animation:up .35s both}
+/* generic boxes */
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;align-items:stretch}
+.box{border-radius:20px;padding:22px;border:1px solid color-mix(in srgb,var(--k) 45%,transparent);background:color-mix(in srgb,var(--k) 9%,var(--bg));transition:.25s}
+.box:hover{transform:translateY(-3px);border-color:var(--k)}
+.box h4{font:700 1.1rem/1.25 var(--fh);color:var(--k);margin-bottom:6px;padding-right:28px}
+.box p{font-size:.92rem;color:var(--tx2)}
+.badge{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:8px;background:var(--k);color:var(--onk);font:700 .85rem var(--fh);margin-bottom:10px}
+.out{margin-top:10px;font-size:.82rem;color:var(--mu)}.out b{color:var(--k)}
+.callout{border:1px solid color-mix(in srgb,var(--k) 50%,transparent);border-left:4px solid var(--k);border-radius:14px;padding:16px 20px;background:color-mix(in srgb,var(--k) 8%,var(--bg));margin-top:20px;font-size:.95rem;color:var(--tx2)}
+.callout b{color:var(--k)}
+/* phases flow */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+.flow .arr{align-self:center;font:800 1.5rem var(--fd);color:var(--mu)}
+.ph{border-radius:22px;padding:24px;border:1px solid color-mix(in srgb,var(--k) 55%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--k) 14%,var(--bg)),color-mix(in srgb,var(--k) 4%,var(--bg)))}
+.ph small{color:var(--k);letter-spacing:.16em;text-transform:uppercase;font-weight:600;font-size:.7rem}
+.ph h4{font:700 1.4rem/1.15 var(--fh);margin:6px 0;padding-right:28px}
+.ph p{font-size:.92rem;color:var(--tx2)}
+.kb{display:inline-block;margin-top:10px;font-size:.75rem;border:1px solid var(--k);color:var(--k);border-radius:99px;padding:2px 10px}
+/* radar */
+.radar{display:grid;grid-template-columns:minmax(300px,1.1fr) 1fr;gap:20px;align-items:center;border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:14px}
+.radar svg{width:100%;height:auto;display:block;font-family:var(--fb)}
+.hx{fill:none;stroke:var(--line);stroke-width:1.5}
+.sp{stroke:var(--k);stroke-width:2;stroke-dasharray:5 6}
+.hub{fill:var(--face);stroke:var(--line);stroke-width:2}.hubt{fill:var(--tx);font-size:12px;font-weight:700;text-anchor:middle}
+.bx{fill:color-mix(in srgb,var(--k) 16%,var(--bg));stroke:var(--k);stroke-width:2;transition:.2s}
+.rn{cursor:pointer;outline:none}.rn:hover .bx,.rn.sel .bx{stroke-width:5;fill:color-mix(in srgb,var(--k) 32%,var(--bg))}
+.rn text{fill:var(--tx);font-size:12px;font-weight:700;text-anchor:middle;pointer-events:none}
+#rinfo{border-radius:18px;padding:22px;border:1px solid color-mix(in srgb,var(--k) 55%,transparent);background:color-mix(in srgb,var(--k) 9%,var(--bg));min-height:190px}
+#rinfo small{color:var(--k);letter-spacing:.16em;text-transform:uppercase;font-size:.7rem;font-weight:600}
+#rinfo h4{font:700 1.7rem var(--fh);margin:4px 0 8px;color:var(--k)}
+/* compare */
+.cmp{display:grid;gap:14px}
+.cr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cr h5{grid-column:1/-1;font:700 .75rem var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+.cr>div{border-radius:16px;padding:16px 18px;font-size:.92rem;border:1px solid var(--line);background:var(--panel)}
+.cr>div b{display:block;font:700 .72rem var(--fb);letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.cr>div:nth-of-type(1) b{color:var(--c2)}
+.cr>div:nth-of-type(2){border-color:color-mix(in srgb,var(--c4) 55%,transparent);background:color-mix(in srgb,var(--c4) 8%,var(--bg))}
+.cr>div:nth-of-type(2) b{color:var(--c4)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--k,var(--line));border-radius:99px;padding:5px 14px;font-size:.85rem;color:var(--tx);background:color-mix(in srgb,var(--k,transparent) 10%,transparent)}
+/* funnel */
+.fun{display:grid;gap:6px;justify-items:center}
+.fs{width:var(--w);border-radius:18px;padding:16px 20px;border:1px solid color-mix(in srgb,var(--k) 60%,transparent);background:color-mix(in srgb,var(--k) 11%,var(--bg));transition:.25s}
+.fs:hover{border-color:var(--k)}
+.fs b{font:800 .72rem var(--fb);letter-spacing:.16em;color:var(--k)}
+.fs h4{font:700 1.1rem var(--fh);padding-right:28px}
+.fs p{font-size:.88rem;color:var(--tx2)}
+.dn{color:var(--mu);line-height:1}
+/* timeline + checklist */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.day{border-radius:20px;padding:22px;border:1px solid color-mix(in srgb,var(--k) 50%,transparent);background:color-mix(in srgb,var(--k) 8%,var(--bg))}
+.day small{color:var(--k);font:800 .72rem var(--fb);letter-spacing:.16em;text-transform:uppercase}
+.day h4{font:700 1.25rem var(--fh);margin:2px 0 10px}
+ul.b{list-style:none;padding:0;font-size:.9rem;color:var(--tx2)}
+ul.b li{padding-left:16px;position:relative;margin:6px 0}
+ul.b li:before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:2px;background:var(--k);transform:rotate(45deg)}
+.ck{border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--panel)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c3),var(--c4));transition:width .4s}
+.ci{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;font-size:.93rem}
+.ci input{appearance:none;flex:none;width:22px;height:22px;margin-top:1px;border:2px solid var(--k);border-radius:7px;display:grid;place-items:center;cursor:pointer;background:transparent}
+.ci input:checked{background:var(--k)}.ci input:checked:after{content:"✓";color:var(--onk);font-weight:800;font-size:.8rem}
+.ci b{color:var(--k)}.ci input:checked~span{opacity:.55;text-decoration:line-through}
+.ck button{margin-top:12px;background:none;border:1px solid var(--line);color:var(--mu);border-radius:99px;padding:5px 14px;cursor:pointer;font:500 .8rem var(--fb)}
+/* flashcards */
+.fc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.flip{perspective:900px;height:230px;cursor:pointer;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:0}
+.flip>div{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.flip.on>div{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:center;border:1px solid color-mix(in srgb,var(--k) 55%,transparent)}
+.front{background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--k) 28%,transparent),transparent 65%),var(--face)}
+.front small{color:var(--k);letter-spacing:.16em;text-transform:uppercase;font-size:.68rem;margin-bottom:10px}
+.front strong{font:700 1.2rem/1.25 var(--fh)}
+.back{transform:rotateY(180deg);background:color-mix(in srgb,var(--k) 14%,var(--bg));font-size:.9rem;overflow:auto}
+.hint{position:absolute;bottom:10px;right:16px;font-size:.7rem;color:var(--mu)}
+.final{margin-top:76px;text-align:center;border:1px solid var(--line);border-radius:26px;padding:52px 24px;background:linear-gradient(120deg,#3fd0ff22,#a5f05a1c,#ffb45422)}
+.final p{font:800 clamp(1.4rem,4vw,2.6rem)/1.15 var(--fd);letter-spacing:-.01em;max-width:760px;margin:auto}
+footer{margin-top:40px;text-align:center;color:var(--mu);font-size:.8rem}
+@media(max-width:860px){.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);justify-self:center}.radar{grid-template-columns:1fr}.cr{grid-template-columns:1fr}.fs{width:100%!important}}
+@media(max-width:600px){#theme span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="theme" aria-label="Toggle light and dark mode"><b id="ti">☀</b><span id="tl">Light mode</span></button>
+<button id="top" aria-label="Back to top" title="Back to top">↑</button>
+<main>
+<header>
+ <div class="tag in" style="--i:0">BABOK® · CBAP® aligned · Visual summary</div>
+ <h1 class="in" style="--i:1">Agile Business Analysis <span>Execution Playbook</span></h1>
+ <p class="lead in" style="--i:2">An end-to-end blueprint. It takes a business analysis initiative from first facts to executive green light in three phases. Click any box to see more detail.</p>
+ <div class="stats in" style="--i:3">
+  <div class="stat"><b>3</b><small>execution phases</small></div>
+  <div class="stat"><b>6</b><small>BACCM™ dimensions</small></div>
+  <div class="stat"><b>4</b><small>recommendation steps</small></div>
+  <div class="stat"><b>9</b><small>quality characteristics</small></div>
+  <div class="stat"><b id="nfc">0</b><small>flashcards</small></div>
+ </div>
+ <nav><a href="#s1">Architecture</a><a href="#s2">Phase 1</a><a href="#s3">Phase 2</a><a href="#s4">Phase 3</a><a href="#s5">Roles</a><a href="#s6">Week 1</a><a href="#s7">Flashcards</a></nav>
+</header>
+
+<section id="s1">
+ <h2><i>01 · FOUNDATION</i>The three-phase execution architecture</h2>
+ <p class="sub">Without a standard blueprint, complex analysis work faces bottlenecks, scope inflation, and strategic drift. The playbook puts three BABOK® knowledge areas into an agile delivery cadence.</p>
+ <div class="flow" id="flow"></div>
+ <div class="callout g3"><b>Why it works.</b> Each phase ends with a clear hand-off. Facts come first (Phase 1). Then design choices (Phase 2). Then formal consensus (Phase 3). Nothing moves to engineering before it passes the gateway.</div>
+</section>
+
+<section id="s2">
+ <h2><i>02 · PHASE 1</i>Discovery and contextual investigation</h2>
+ <p class="sub">Phase 1 is the mandatory risk-mitigation base. Designing before you know the baseline facts causes late, costly rework.</p>
+ <h3 class="k">The BACCM™ Context Radar — click a dimension</h3>
+ <div class="radar"><svg id="rsvg" viewBox="0 0 600 480" role="img" aria-label="BACCM Context Radar with six dimensions"></svg><div id="rinfo" class="g3"></div></div>
+ <div class="callout g3"><b>Operational insight.</b> Mapping all six dimensions protects the enterprise from late-stage surprises. It forces every technical idea to meet real-world limits.</div>
+ <h3 class="k">Three investigation tracks</h3>
+ <div class="boxes" id="inv"></div>
+</section>
+
+<section id="s3">
+ <h2><i>03 · PHASE 2</i>Technical recommendation and the agile shift</h2>
+ <p class="sub">Phase 2 moves from discovery to design definition. Progressive elaboration replaces rigid upfront specification.</p>
+ <h3 class="k">Traditional approach vs. agile blueprint</h3>
+ <div class="cmp" id="cmp"></div>
+ <div class="callout g1"><b>Operational impact.</b> The agile perspective cuts documentation waste, keeps structural alignment, focuses resources on high-value capabilities, and shortens time-to-market.</div>
+ <h3 class="k">Four-step technical recommendation — click a step</h3>
+ <div class="boxes" id="steps"></div>
+ <h3 class="k">Prioritization frameworks for step 4</h3>
+ <div class="chips g1"><span class="chip">MoSCoW — Must, Should, Could, Won't</span><span class="chip">Value vs. Effort scoring</span><span class="chip">WSJF — Weighted Shortest Job First</span></div>
+</section>
+
+<section id="s4">
+ <h2><i>04 · PHASE 3</i>Validation and the consensus gateway</h2>
+ <p class="sub">Phase 3 checks that every requirement delivers measurable benefit before engineering starts. Requirements pass through four stages. Click a stage for its exit criteria.</p>
+ <div class="fun" id="fun"></div>
+ <h3 class="k">Gatekeeping governance for the executive green light</h3>
+ <div class="boxes" id="gate"></div>
+ <h3 class="k">The nine BABOK® quality characteristics</h3>
+ <div class="chips g4" id="q9"></div>
+</section>
+
+<section id="s5">
+ <h2><i>05 · GOVERNANCE</i>Stakeholder collaboration matrix</h2>
+ <p class="sub">Clear roles prevent decision gridlock and make approval authority explicit in all phases. The Business Analyst is the main driving force (the Agile Analysis Team).</p>
+ <div class="boxes" id="roles"></div>
+</section>
+
+<section id="s6">
+ <h2><i>06 · FLIGHT PLAN</i>Day 1 to Week 1</h2>
+ <p class="sub">The plan turns method into time-boxed tasks. Early momentum comes from a ready repository, structured workshops, and a first design iteration.</p>
+ <div class="tl" id="tl"></div>
+ <h3 class="k">Reusable template checklist — tick items as you go</h3>
+ <div class="ck"><div style="display:flex;justify-content:space-between;font-size:.85rem;color:var(--mu)"><span>Week 1 setup progress</span><span id="pct">0%</span></div><div class="bar"><i id="pbar"></i></div><div id="cl"></div><button id="reset">Reset checklist</button></div>
+</section>
+
+<section id="s7">
+ <h2><i>07 · REVIEW</i>Flashcards</h2>
+ <p class="sub">Click a card to flip it. The color shows the topic.</p>
+ <div class="fc" id="fc"></div>
+</section>
+
+<div class="final in"><p>THE BLUEPRINT IS DEFINED.<br>EXECUTION BEGINS NOW.</p></div>
+<footer>Visual summary of “Agile Business Analysis Execution Playbook: End-to-End Operational Blueprint”. BABOK® and CBAP® are registered marks of IIBA®. BACCM™ is a trademark of IIBA®.</footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const pl='<span class="pl" aria-hidden="true">+</span>';
+const tg=k=>`class="tg ${k}" role="button" tabindex="0" aria-expanded="false"`;
+const L=a=>`<ul class="b">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+/* phases */
+const PH=[[3,"Phase 1","Investigation","Context and constraints","Strategy Analysis","Conduct a current-state capability assessment, quantify risks, and map non-negotiable enterprise constraints.","An unassailable baseline of verified facts, with no reliance on assumptions. It drives Day-1 execution."],
+[1,"Phase 2","Recommendation","Technical strategy","Requirements Analysis and Design Definition","Formulate adaptive change strategies, generate iterative design options, and run potential value analysis from an agile perspective.","Less documentation waste, faster time-to-market, and design trade-offs tied to measurable ROI."],
+[4,"Phase 3","Validation","Acceptance and consensus","Requirements Life Cycle Management","Enforce lifecycle governance, run conflict negotiation frameworks, and operate the Consensus Gateway.","Solutions that meet strict quality benchmarks, continuous stakeholder consensus, and formal executive sign-off."]];
+$("#flow").innerHTML=PH.map(([g,n,t,s,kb,m,o],i)=>`<div ${tg("ph g"+g)}>${pl}<small>${n} · ${s}</small><h4>${t}</h4><p>${m}</p><span class="kb">${kb}</span><div class="more"><strong>Objective and value delivered</strong>${o}</div></div>${i<2?'<div class="arr">→</div>':""}`).join("");
+/* radar */
+const R=[["Need","The core business opportunities, operational friction points, or market drivers that motivate stakeholders to act.","g3"],
+["Change","The controlled organizational and technical transformation needed to improve performance and reach target outcomes.","g1"],
+["Solution","The specific capabilities, systems, and process changes needed to satisfy the documented need.","g4"],
+["Stakeholder","The map of influence, business impact, decision authority, and interest across the organization.","g5"],
+["Value","Tangible and intangible returns: financial ROI, risk mitigation, operational efficiency, and brand reputation.","g2"],
+["Context","Environmental limits: corporate culture, technical infrastructure, legacy systems, and regulatory mandates.","g6"]];
+(()=>{const cx=300,cy=240,Rr=165,nr=46,hr=50,P=i=>{const a=(-90+60*i)*Math.PI/180;return[Math.cos(a),Math.sin(a)]};
+let s=`<polygon class="hx" points="${R.map((_,i)=>{const[c,d]=P(i);return(cx+Rr*c).toFixed(1)+","+(cy+Rr*d).toFixed(1)}).join(" ")}"/>`;
+R.forEach((r,i)=>{const[c,d]=P(i),a=hr,b=Rr-nr;s+=`<line class="sp ${r[2]}" x1="${(cx+a*c).toFixed(1)}" y1="${(cy+a*d).toFixed(1)}" x2="${(cx+b*c).toFixed(1)}" y2="${(cy+b*d).toFixed(1)}"/>`});
+s+=`<circle class="hub" cx="${cx}" cy="${cy}" r="${hr}"/><text class="hubt" x="${cx}" y="${cy-2}">BACCM™</text><text class="hubt" x="${cx}" y="${cy+14}" style="font-weight:500;font-size:11px">Context Radar</text>`;
+R.forEach((r,i)=>{const[c,d]=P(i);s+=`<g class="rn ${r[2]}" data-i="${i}" tabindex="0" role="button" aria-label="${r[0]}"><circle class="bx" cx="${(cx+Rr*c).toFixed(1)}" cy="${(cy+Rr*d).toFixed(1)}" r="${nr}"/><text x="${(cx+Rr*c).toFixed(1)}" y="${(cy+Rr*d+4).toFixed(1)}">${r[0]}</text></g>`});
+$("#rsvg").innerHTML=s})();
+function selR(i){document.querySelectorAll(".rn").forEach(n=>n.classList.toggle("sel",n.dataset.i==i));const r=R[i],e=$("#rinfo");e.className=r[2];e.innerHTML=`<small>Dimension ${i+1} of 6</small><h4>${r[0]}</h4><p>${r[1]}</p>`}
+document.querySelectorAll(".rn").forEach(n=>{n.onclick=()=>selR(n.dataset.i);n.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selR(n.dataset.i)}}});selR(0);
+/* investigation */
+const IV=[[3,"1 · Current state analysis","No assumptions. Only documented facts.",["<b>BPMN 2.0 process modeling:</b> shows real workflows, manual handoffs, bottlenecks, and cycle-time redundancies.","<b>CRUD matrices:</b> track data lifecycles across apps and databases. They expose data lineage risks and single points of failure.","<b>Capability mapping:</b> benchmark current capabilities against the target state to isolate exact functional gaps."]],
+[2,"2 · Risk assessment","Turn uncertainty into a quantified risk registry.",["<b>Dependency mapping and probability/impact matrix:</b> map system, vendor, and cross-department dependencies. Score probability (1–5) and impact (1–5) to calculate risk priority numbers (RPN).","<b>Constraint and assumption impact modeling:</b> test what happens if an unverified assumption fails or a dependency slips.","<b>Mitigation strategy:</b> define preventive controls and contingency plans for all high-RPN risks."]],
+[5,"3 · Solution and enterprise limits","Set non-negotiable boundaries before design.",["<b>Business policy and governance constraints:</b> internal policy, operational controls, governance frameworks.","<b>Regulatory and compliance requirements:</b> external legal and privacy rules (for example GDPR, LGPD, SOX, PCI-DSS) become functional constraint specs.","<b>Legacy and architectural constraints:</b> unalterable schemas, API throughput caps, batch windows, security limits. Log them in the Enterprise Constraint Log."]]];
+$("#inv").innerHTML=IV.map(([g,t,s,m])=>`<div ${tg("box g"+g)}>${pl}<h4>${t}</h4><p>${s}</p><div class="more">${L(m)}</div></div>`).join("");
+/* compare */
+const CM=[["Planning focus","Minimize initial uncertainty with exhaustive upfront specifications and static documents.","Adaptive planning. Elaborate requirements just in time, at the last responsible moment."],
+["Elicitation","Long, isolated requirements-gathering sessions with delayed stakeholder feedback.","Progressive elaboration, milestone-guided discovery, and continuous collaborative workshops."],
+["Solution design","A rigid, single change strategy that resists mid-stream changes.","Iterative evolution of design options and value-driven trade-offs based on empirical feedback."]];
+$("#cmp").innerHTML=CM.map(([h,a,b])=>`<div class="cr"><h5>${h}</h5><div><b>Traditional</b>${a}</div><div><b>Agile blueprint</b>${b}</div></div>`).join("");
+/* steps */
+const ST=[[1,"Change strategy formulation","Approved Target Change Strategy Roadmap","Documented current-state baseline, capability gap analysis, Enterprise Constraint Log.","Define the most efficient transition path from current state to target goals. Set transition states, business architecture changes, and enterprise readiness needs."],
+[3,"Design options generation and evaluation","Comparative Design Options Matrix","Target Change Strategy Roadmap and functional requirement scopes.","Create several usable solution representations: low-fidelity wireframes, user story maps, component interaction models. Weigh trade-offs such as build vs. buy, microservices vs. monolith, custom workflow engine vs. COTS."],
+[4,"Potential value analysis","Potential Value Model","Comparative Design Options Matrix and cost/resource estimation models.","Quantify TCO, implementation effort, and expected financial returns (ROI, NPV) for each option. Add non-financial returns: customer satisfaction, operational agility, compliance risk reduction."],
+[5,"Recommendation and backlog sequencing","Prioritized Solution Backlog, ready for sprint refinement","Potential Value Model and resource capacity constraints.","Pick the best design option and run backlog management. Prioritize with MoSCoW, Value vs. Effort, or WSJF. Sequence value increments for the implementation team."]];
+$("#steps").innerHTML=ST.map(([g,t,o,i,m],n)=>`<div ${tg("box g"+g)}>${pl}<span class="badge">${n+1}</span><h4>${t}</h4><p class="out"><b>Output:</b> ${o}</p><div class="more"><strong>Operational input</strong>${i}<strong>Execution mechanics</strong>${m}</div></div>`).join("");
+/* funnel */
+const FU=[[3,"100%","Stage 1 · Input","Modeled requirements and design options.","Ingests Phase 2 outputs: modeled requirements, user stories, process flows, CRUD matrices, tactical design options.","To reach Stage 2: input documentation is structurally complete and follows enterprise modeling standards."],
+[1,"82%","Stage 2 · Validation","Quality metrics and benefit verification.","Evaluates candidate requirements against technical quality benchmarks and business value metrics.","To reach Stage 3: requirements pass all quality checks (unambiguous, testable, atomic, consistent) and align with projected ROI."],
+[5,"64%","Stage 3 · Consensus","Conflict resolution and approval tracking.","Facilitates stakeholder negotiation and trade-off resolution. Tracks formal approval status across business units.","To reach Stage 4: all stakeholder conflicts resolved and 100% sign-off from designated domain authorities."],
+[4,"46%","Stage 4 · Gateway exit","Executive green light and sprint delivery.","Secures the executive green light, locks the baseline, and moves approved user stories into sprint pipelines.","Exit result: a locked, signed-off baseline ready for development."]];
+$("#fun").innerHTML=FU.map(([g,w,t,s,m,c],i)=>`<div ${tg("fs g"+g)} style="--w:${w}">${pl}<b>${t.split(" · ")[0].toUpperCase()}</b><h4>${t.split(" · ")[1]}</h4><p>${s}</p><div class="more">${m}<strong>Transition criteria</strong>${c}</div></div>${i<3?'<div class="dn">▼</div>':""}`).join("");
+/* gate */
+const GT=[[3,"Bi-directional traceability","Link business goals down to functional requirements, design components, and acceptance tests, and back up again."],
+[1,"Requirements quality audit","Audit every requirement against the nine BABOK® quality characteristics."],
+[2,"Baseline version control","Strict versioning of all specs and backlog items. It stops unauthorized scope creep after gateway exit."],
+[5,"Formal sign-off workflow","Audit-ready approval routing through authorized roles (Sponsor, SME, Lead BA, PM) in the enterprise governance repository."]];
+$("#gate").innerHTML=GT.map(([g,t,d],i)=>`<div class="box g${g}"><span class="badge">${i+1}</span><h4>${t}</h4><p>${d}</p></div>`).join("");
+$("#q9").innerHTML=["Atomic","Complete","Consistent","Concise","Feasible","Unambiguous","Testable","Prioritized","Understandable"].map(x=>`<span class="chip">${x}</span>`).join("");
+/* roles */
+const RO=[[5,"Sponsor","Executive sponsorship, financial authorization, strategic alignment, scope boundary enforcement.","Approves the Business Case, sets solution scope boundaries, and unlocks the final Phase 3 Consensus Gateway sign-off."],
+[1,"Project Manager","Schedule integrity, resource capacity, agile framework integration, risk tracking.","Keeps the agile cadence aligned with enterprise milestones and manages overall delivery timelines."],
+[3,"SME (Domain Expert)","Operational expertise, current-state validation, business rule definition, constraint verification.","Provides current-state domain knowledge, reviews detailed requirement specs, and validates operational constraints."],
+[4,"Business Analyst (Agile Analysis Team)","Cross-functional facilitation, requirements modeling (BPMN, CRUD), dependency tracking, conflict mediation, BABOK quality assurance.","Delivers BPMN process models, CRUD data matrices, BACCM context maps, and backlog trade-off analyses. Guarantees BABOK quality standards."]];
+$("#roles").innerHTML=RO.map(([g,t,f,d])=>`<div ${tg("box g"+g)}>${pl}<h4>${t}</h4><p>${f}</p><div class="more"><strong>Key deliverables and decision gateways</strong>${d}</div></div>`).join("");
+/* timeline */
+const TL=[[3,"Day 1","Operational kick-off",["Set up the central project repository (for example Confluence, Jira, ADO).","Create initial backlog structures, taxonomy standards, and trace matrices.","Align accountabilities with Sponsors, PMs, and SMEs."]],
+[1,"Days 2–3","Initial elicitation workshops",["Run collaborative discovery workshops with key SMEs and business leaders.","Map the six BACCM™ dimensions: Need, Change, Solution, Stakeholder, Value, Context.","Start baseline current-state discovery: BPMN workflows, CRUD operations, constraint mapping."]],
+[4,"Days 4–5","First design iteration",["Turn discovery inputs into a requirements architecture and user story maps.","Outline preliminary Phase 2 design options and trade-off frameworks.","Run preliminary feasibility reviews with engineering leads."]]];
+$("#tl").innerHTML=TL.map(([g,d,t,a])=>`<div class="day g${g}"><small>${d}</small><h4>${t}</h4>${L(a)}</div>`).join("");
+/* checklist */
+const CK=[["Day 1 · Infrastructure","Provision the central project repository. Configure the backlog board and taxonomy settings.",3],
+["Day 1 · Alignment","Run the kick-off with Sponsor, PM, SME, and Agile Analysis Team. Publish collaboration norms.",3],
+["Days 2–3 · Elicitation","Run collaborative workshops to capture high-level business goals and stakeholder expectations.",1],
+["Days 2–3 · BACCM mapping","Complete the first mapping of all six BACCM™ dimensions.",1],
+["Days 2–3 · Baseline discovery","Start the documented current-state investigation: core process workflows and legacy system touchpoints.",1],
+["Days 4–5 · Architecture drafting","Draft the initial user story map and high-level requirements architecture diagrams.",4],
+["Days 4–5 · Design options outline","Formulate preliminary design options. Document first technical and architectural trade-offs for sprint refinement.",4]];
+let st=[];try{st=JSON.parse(localStorage.getItem("ba-ck")||"[]")}catch(e){}
+$("#cl").innerHTML=CK.map(([t,d,g],i)=>`<label class="ci g${g}"><input type="checkbox" data-i="${i}" ${st[i]?"checked":""}><span><b>${t}:</b> ${d}</span></label>`).join("");
+function upd(){const c=[...document.querySelectorAll(".ci input")].map(x=>x.checked),n=c.filter(Boolean).length,p=Math.round(100*n/c.length);$("#pbar").style.width=p+"%";$("#pct").textContent=n+"/"+c.length+" · "+p+"%";try{localStorage.setItem("ba-ck",JSON.stringify(c))}catch(e){}}
+$("#cl").onchange=upd;$("#reset").onclick=()=>{document.querySelectorAll(".ci input").forEach(x=>x.checked=false);upd()};upd();
+/* flashcards */
+const GN={1:"Phase 2 · Recommendation",2:"Flight plan",3:"Phase 1 · Investigation",4:"Phase 3 · Validation",5:"Governance"};
+const F=[[3,"What does BACCM™ stand for?","Business Analysis Core Concept Model. Its Context Radar has six dimensions: Need, Change, Solution, Stakeholder, Value, Context."],
+[3,"What is the rule of current state analysis?","No assumptions are permitted. Only documented facts."],
+[3,"Which notation maps business workflows?","BPMN 2.0. It shows manual handoffs, bottlenecks, and cycle-time redundancies."],
+[3,"What does a CRUD matrix show?","Create, Read, Update, Delete by entity across apps and databases. It reveals data lineage risks and single points of failure."],
+[3,"How are risks scored?","Probability (1–5) and impact (1–5), used to calculate risk priority numbers (RPN)."],
+[3,"Name the three kinds of solution limits.","Business policy and governance, regulatory and compliance (GDPR, LGPD, SOX, PCI-DSS), and legacy or architectural limits. Log them in the Enterprise Constraint Log."],
+[1,"Traditional vs. agile planning?","Traditional: exhaustive upfront specs. Agile: just-in-time elaboration at the last responsible moment."],
+[1,"What are the four recommendation steps?","1 Change strategy. 2 Design options. 3 Potential value analysis. 4 Recommendation and backlog sequencing."],
+[1,"What does potential value analysis quantify?","TCO, implementation effort, ROI, and NPV, plus non-financial returns: customer satisfaction, agility, compliance risk reduction."],
+[1,"Name three prioritization frameworks.","MoSCoW, Value vs. Effort scoring, and WSJF (Weighted Shortest Job First)."],
+[4,"What are the four funnel stages?","Input, Validation, Consensus, Gateway Exit."],
+[4,"List the nine quality characteristics.","Atomic, Complete, Consistent, Concise, Feasible, Unambiguous, Testable, Prioritized, Understandable."],
+[4,"What is bi-directional traceability?","Links from business goals to requirements, design components, and acceptance tests, and back."],
+[4,"What is needed to pass Stage 3?","Full resolution of stakeholder conflicts and 100% sign-off from designated domain authorities."],
+[5,"Who signs off, and where?","Authorized roles (Sponsor, SME, Lead BA, PM) through audit-ready routing in the governance repository."],
+[5,"What does the Sponsor unlock?","The Business Case approval, the scope boundaries, and the final Phase 3 Consensus Gateway sign-off."],
+[2,"What happens on Day 1?","Set up the repository, the backlog structure, taxonomy, and trace matrices. Align accountabilities."],
+[2,"What happens on Days 2–3?","Workshops with SMEs, mapping of the six BACCM™ dimensions, and the start of baseline discovery."],
+[2,"What happens on Days 4–5?","Build the requirements architecture and user story maps, outline design options, and review feasibility with engineering leads."]];
+$("#fc").innerHTML=F.map(([g,q,a])=>`<button class="flip g${g}" aria-label="Flashcard: ${q}"><div><div class="face front"><small>${GN[g]}</small><strong>${q}</strong><span class="hint">flip ↻</span></div><div class="face back">${a}</div></div></button>`).join("");
+$("#nfc").textContent=F.length;
+$("#fc").onclick=e=>{const f=e.target.closest(".flip");if(f)f.classList.toggle("on")};
+/* clickable boxes */
+function tgl(el){el.setAttribute("aria-expanded",el.classList.toggle("open"))}
+document.addEventListener("click",e=>{const t=e.target.closest(".tg");if(t)tgl(t)});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("tg")){e.preventDefault();tgl(e.target)}});
+/* back to top */
+const tb=$("#top");addEventListener("scroll",()=>tb.classList.toggle("show",scrollY>500),{passive:true});tb.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+/* theme */
+function setT(t){document.documentElement.dataset.theme=t;$("#ti").textContent=t==="dark"?"☀":"☾";$("#tl").textContent=t==="dark"?"Light mode":"Dark mode";try{localStorage.setItem("ba-theme",t)}catch(e){}}
+let s0=null;try{s0=localStorage.getItem("ba-theme")}catch(e){}setT(s0==="light"?"light":"dark");
+$("#theme").onclick=()=>setT(document.documentElement.dataset.theme==="dark"?"light":"dark");
+</script>
+</body>
+</html>
